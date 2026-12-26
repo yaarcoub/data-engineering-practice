@@ -1,5 +1,5 @@
 import requests
-
+from downloader import download_file
 download_uris = [
     "https://divvy-tripdata.s3.amazonaws.com/Divvy_Trips_2018_Q4.zip",
     "https://divvy-tripdata.s3.amazonaws.com/Divvy_Trips_2019_Q1.zip",
@@ -11,9 +11,18 @@ download_uris = [
 ]
 
 
+
+
+
 def main():
-    # your code here
-    pass
+    for url in download_uris:
+        try:
+            csv_files = download_file(url)
+            print(f"Downloaded and extracted CSV files from {url}: {csv_files}")
+        except ValueError as e:
+            print(f"Error processing {url}: {e}")
+        except Exception as e:
+            print(f"Unexpected error processing {url}: {e}")
 
 
 if __name__ == "__main__":
