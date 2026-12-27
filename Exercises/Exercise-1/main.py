@@ -1,4 +1,4 @@
-import requests
+import os
 from downloader import download_file
 download_uris = [
     "https://divvy-tripdata.s3.amazonaws.com/Divvy_Trips_2018_Q4.zip",
@@ -15,6 +15,8 @@ download_uris = [
 
 
 def main():
+    if not os.path.exists("downloads"):
+        os.makedirs("downloads",exist_ok=True)
     for url in download_uris:
         try:
             csv_files = download_file(url)
