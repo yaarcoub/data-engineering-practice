@@ -1,3 +1,35 @@
 *.idea*
 *.DS_Store*
 *postgres-data*
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive files in all folders
+**/.env
+**/.env.*
+**/secrets/
+**/credentials/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Configuration secrets
+secrets.json
+credentials.json
+
+# Dependencies
+node_modules/
+venv/
+.env-venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log
